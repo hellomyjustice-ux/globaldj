@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcd4ee"></stop>
+      <stop offset="0.42" stop-color="#9ec4e6"></stop>
+      <stop offset="1" stop-color="#7fae95"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"></rect>
+  <g fill="#0F2B5B" opacity="0.28">
+    <rect x="80" y="200" width="40" height="120"></rect>
+    <rect x="140" y="160" width="52" height="160"></rect>
+    <rect x="210" y="220" width="36" height="100"></rect>
+    <rect x="360" y="180" width="46" height="140"></rect>
+    <rect x="430" y="150" width="40" height="170"></rect>
+    <rect x="500" y="210" width="34" height="110"></rect>
+  </g>
+  <g fill="#0F2B5B" opacity="0.4">
+    <circle cx="300" cy="120" r="10"></circle>
+    <rect x="296" y="120" width="8" height="90"></rect>
+    <path d="M280 140 h40 l-8 24 h-24 z"></path>
+  </g>
+  <text x="320" y="345" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#0F2B5B" opacity="0.55">[ Daejeon skyline — replace with licensed photo ]</text>
+</svg>

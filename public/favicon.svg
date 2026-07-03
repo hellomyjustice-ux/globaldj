@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="7" fill="#0F2B5B"/>
+  <g fill="none" stroke-linecap="round" transform="translate(2 2)">
+    <!-- D left vertical -->
+    <line x1="4" y1="4" x2="4" y2="24" stroke="#ffffff" stroke-width="3.5"/>
+    <!-- D right arc -->
+    <path d="M4 4 A 10 10 0 0 1 4 24" stroke="#ffffff" stroke-width="3.5" fill="none"/>
+    <!-- J vertical -->
+    <line x1="13" y1="5.5" x2="13" y2="17" stroke="#1E5FD8" stroke-width="3"/>
+    <!-- J hook -->
+    <path d="M13 17 Q13 24 8 24" stroke="#1E5FD8" stroke-width="3" fill="none"/>
+    <!-- Green dot -->
+    <circle cx="8" cy="24" r="2" fill="#159A60"/>
+  </g>
+</svg>
