@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48">
+  <g fill="none" stroke-linecap="round" transform="translate(4 4)">
+    <!-- D left vertical -->
+    <line x1="4" y1="3" x2="4" y2="37" stroke="#0F2B5B" stroke-width="4.5"/>
+    <!-- D right arc -->
+    <path d="M4 3 A 14 17 0 0 1 4 37" stroke="#0F2B5B" stroke-width="4.5" fill="none"/>
+    <!-- J vertical -->
+    <line x1="17" y1="6" x2="17" y2="26" stroke="#1E5FD8" stroke-width="4"/>
+    <!-- J hook -->
+    <path d="M17 26 Q17 38 10 38" stroke="#1E5FD8" stroke-width="4" fill="none"/>
+    <!-- Green dot -->
+    <circle cx="10" cy="38" r="2.5" fill="#159A60"/>
+  </g>
+  <text x="48" y="22" font-family="Pretendard, system-ui, sans-serif" font-size="17" font-weight="800" fill="#0F2B5B">Daejeon Global Guide</text>
+  <text x="48" y="39" font-family="Pretendard, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.02em" fill="#159A60">Live. Explore. Connect.</text>
+</svg>
