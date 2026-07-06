@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import Layout from '../components/layout/Layout';
 import PageHero from '../components/layout/PageHero';
 import { PAGE_HEROES } from '../data/pageHeroes';
+import { getLatestPressReleases } from '../services/pressReleases';
+import type { PressRelease } from '../types';
+
+const formatDate = (iso: string) => iso.slice(0, 10).replace(/-/g, '.');
 
 const FILTER_KEYS = [
   { key: 'filter_all', value: 'all' },
@@ -42,6 +46,19 @@ const NEWS_DATA: NewsArticle[] = [
 export default function NewsListPage() {
   const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<string>('all');
+  const [liveNews, setLiveNews] = useState<PressRelease[] | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    getLatestPressReleases(30)
+      .then((data) => {
+        if (!cancelled && data.length > 0) setLiveNews(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const filtered = activeFilter === 'all'
     ? NEWS_DATA
@@ -52,34 +69,42 @@ export default function NewsListPage() {
       <PageHero title={t.news_p_title} subtitle={t.news_p_sub} {...PAGE_HEROES.news} />
 
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 24px 64px' }}>
-        {/* 필터 탭 */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 8,
-            marginBottom: 32,
-          }}
-        >
-          {FILTER_KEYS.map((f) => (
-            <button
-              key={f.value}
-              onClick={() => setActiveFilter(f.value)}
-              style={{
-                padding: '8px 18px',
-                borderRadius: 999,
-                border: activeFilter === f.value ? 'none' : '1px solid #E4E7EC',
-                background: activeFilter === f.value ? '#1E5FD8' : '#fff',
-                color: activeFilter === f.value ? '#fff' : '#344054',
-                fontWeight: activeFilter === f.value ? 700 : 500,
-                fontSize: 14,
-                cursor: 'pointer',
-              }}
-            >
-              {t[f.key]}
-            </button>
-          ))}
-        </div>
+        {liveNews && (
+          <p style={{ margin: '0 0 20px', fontSize: 13, color: '#667085' }}>
+            {t.news_source_label ?? '출처: 대전광역시 보도자료'} · {t.news_live_label ?? '실시간 연동'}
+          </p>
+        )}
+
+        {/* 필터 탭 (실시간 연동 시에는 부서 분류 체계가 달라 숨김) */}
+        {!liveNews && (
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 8,
+              marginBottom: 32,
+            }}
+          >
+            {FILTER_KEYS.map((f) => (
+              <button
+                key={f.value}
+                onClick={() => setActiveFilter(f.value)}
+                style={{
+                  padding: '8px 18px',
+                  borderRadius: 999,
+                  border: activeFilter === f.value ? 'none' : '1px solid #E4E7EC',
+                  background: activeFilter === f.value ? '#1E5FD8' : '#fff',
+                  color: activeFilter === f.value ? '#fff' : '#344054',
+                  fontWeight: activeFilter === f.value ? 700 : 500,
+                  fontSize: 14,
+                  cursor: 'pointer',
+                }}
+              >
+                {t[f.key]}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* 뉴스 그리드 */}
         <div
@@ -90,91 +115,166 @@ export default function NewsListPage() {
             gap: 24,
           }}
         >
-          {filtered.map((article) => (
-            <article
-              key={article.id}
-              className="btn"
-              style={{
-                background: '#fff',
-                borderRadius: 16,
-                overflow: 'hidden',
-                border: '1px solid #E4E7EC',
-                boxShadow: '0 2px 8px rgba(15,43,91,.06)',
-                cursor: 'pointer',
-                transition: 'transform .15s, box-shadow .15s',
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 24px rgba(15,43,91,.12)';
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.transform = '';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 8px rgba(15,43,91,.06)';
-              }}
-            >
-              {/* 이미지 플레이스홀더 */}
-              <div
-                style={{
-                  height: 160,
-                  background: article.gradient,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <span style={{ fontSize: 36 }}>📰</span>
-              </div>
-              <div style={{ padding: '18px 20px 22px' }}>
-                <span
+          {liveNews
+            ? liveNews.map((article) => (
+                <a
+                  key={article.id}
+                  href={article.source_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
                   style={{
-                    display: 'inline-block',
-                    padding: '3px 10px',
-                    borderRadius: 999,
-                    background: 'rgba(30,95,216,.10)',
-                    color: '#1E5FD8',
-                    fontSize: 12,
-                    fontWeight: 700,
-                    marginBottom: 10,
-                  }}
-                >
-                  {t[article.catKey as keyof typeof t]}
-                </span>
-                <h3
-                  style={{
-                    margin: '0 0 10px',
-                    fontSize: 16,
-                    fontWeight: 700,
-                    color: '#172033',
-                    lineHeight: 1.4,
-                    display: '-webkit-box',
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical',
+                    display: 'block',
+                    background: '#fff',
+                    borderRadius: 16,
                     overflow: 'hidden',
+                    border: '1px solid #E4E7EC',
+                    boxShadow: '0 2px 8px rgba(15,43,91,.06)',
+                    cursor: 'pointer',
+                    textDecoration: 'none',
+                    transition: 'transform .15s, box-shadow .15s',
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)';
+                    (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 24px rgba(15,43,91,.12)';
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.transform = '';
+                    (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 8px rgba(15,43,91,.06)';
                   }}
                 >
-                  {article.title}
-                </h3>
-                <p
+                  <div
+                    style={{
+                      height: 160,
+                      background: 'linear-gradient(135deg,#cddcf0,#e8eff7)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <span style={{ fontSize: 36 }}>📰</span>
+                  </div>
+                  <div style={{ padding: '18px 20px 22px' }}>
+                    {article.department && (
+                      <span
+                        style={{
+                          display: 'inline-block',
+                          padding: '3px 10px',
+                          borderRadius: 999,
+                          background: 'rgba(30,95,216,.10)',
+                          color: '#1E5FD8',
+                          fontSize: 12,
+                          fontWeight: 700,
+                          marginBottom: 10,
+                        }}
+                      >
+                        {article.department}
+                      </span>
+                    )}
+                    <h3
+                      style={{
+                        margin: '0 0 10px',
+                        fontSize: 16,
+                        fontWeight: 700,
+                        color: '#172033',
+                        lineHeight: 1.4,
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      {article.title}
+                    </h3>
+                    <span style={{ fontSize: 12, color: '#98A2B3' }}>{formatDate(article.published_at)}</span>
+                  </div>
+                </a>
+              ))
+            : filtered.map((article) => (
+                <article
+                  key={article.id}
+                  className="btn"
                   style={{
-                    margin: '0 0 14px',
-                    fontSize: 13,
-                    color: '#667085',
-                    lineHeight: 1.6,
-                    display: '-webkit-box',
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical',
+                    background: '#fff',
+                    borderRadius: 16,
                     overflow: 'hidden',
+                    border: '1px solid #E4E7EC',
+                    boxShadow: '0 2px 8px rgba(15,43,91,.06)',
+                    cursor: 'pointer',
+                    transition: 'transform .15s, box-shadow .15s',
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)';
+                    (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 24px rgba(15,43,91,.12)';
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.transform = '';
+                    (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 8px rgba(15,43,91,.06)';
                   }}
                 >
-                  {article.summary}
-                </p>
-                <span style={{ fontSize: 12, color: '#98A2B3' }}>{article.date}</span>
-              </div>
-            </article>
-          ))}
+                  {/* 이미지 플레이스홀더 */}
+                  <div
+                    style={{
+                      height: 160,
+                      background: article.gradient,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <span style={{ fontSize: 36 }}>📰</span>
+                  </div>
+                  <div style={{ padding: '18px 20px 22px' }}>
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        padding: '3px 10px',
+                        borderRadius: 999,
+                        background: 'rgba(30,95,216,.10)',
+                        color: '#1E5FD8',
+                        fontSize: 12,
+                        fontWeight: 700,
+                        marginBottom: 10,
+                      }}
+                    >
+                      {t[article.catKey as keyof typeof t]}
+                    </span>
+                    <h3
+                      style={{
+                        margin: '0 0 10px',
+                        fontSize: 16,
+                        fontWeight: 700,
+                        color: '#172033',
+                        lineHeight: 1.4,
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      {article.title}
+                    </h3>
+                    <p
+                      style={{
+                        margin: '0 0 14px',
+                        fontSize: 13,
+                        color: '#667085',
+                        lineHeight: 1.6,
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      {article.summary}
+                    </p>
+                    <span style={{ fontSize: 12, color: '#98A2B3' }}>{article.date}</span>
+                  </div>
+                </article>
+              ))}
         </div>
 
-        {filtered.length === 0 && (
+        {!liveNews && filtered.length === 0 && (
           <div style={{ textAlign: 'center', padding: '80px 0', color: '#667085' }}>
             검색 결과가 없습니다.
           </div>

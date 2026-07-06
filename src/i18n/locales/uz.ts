@@ -280,6 +280,7 @@ export const uz: Dict = {
   wk4_tag: "Kechki manzara · Issiq buloq",
 
   news_source_label: "Manba: Daejeon shahri press-relizlari",
+  news_live_label: "Jonli sinxronizatsiya",
   news_view_all: "Barcha press-relizlarni ko'rish",
   news_new_badge: 'YANGI',
   news_loading: 'Yuklanmoqda...',

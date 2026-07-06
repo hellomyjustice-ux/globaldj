@@ -287,6 +287,7 @@ export const ko = {
   wk4_tag: '야경 · 온천',
 
   news_source_label: '출처: 대전광역시 보도자료',
+  news_live_label: '실시간 연동',
   news_view_all: '대전시 보도자료 전체보기',
   news_new_badge: 'NEW',
   news_loading: '불러오는 중...',

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import Layout from '../components/layout/Layout';
 import PageHero from '../components/layout/PageHero';
@@ -63,7 +64,9 @@ const tabBtnBase: React.CSSProperties = {
 
 export default function PlacesPage() {
   const { t } = useLanguage();
-  const [mainTab, setMainTab] = useState<PlacesTab>('spots');
+  const [searchParams] = useSearchParams();
+  const initialTab: PlacesTab = searchParams.get('tab') === 'food' ? 'food' : 'spots';
+  const [mainTab, setMainTab] = useState<PlacesTab>(initialTab);
   const [spotFilter, setSpotFilter] = useState<string>('all');
   const [foodFilter, setFoodFilter] = useState<string>('all');
 

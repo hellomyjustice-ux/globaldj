@@ -280,6 +280,7 @@ export const ja: Dict = {
   wk4_tag: '夜景・温泉',
 
   news_source_label: '出典：大田市プレスリリース',
+  news_live_label: 'リアルタイム連携',
   news_view_all: '大田市プレスリリースをすべて見る',
   news_new_badge: 'NEW',
   news_loading: '読み込み中...',

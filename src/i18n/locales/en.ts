@@ -280,6 +280,7 @@ export const en: Dict = {
   wk4_tag: 'Night View · Hot Spring',
 
   news_source_label: 'Source: Daejeon City Press Releases',
+  news_live_label: 'Live sync',
   news_view_all: 'View all press releases',
   news_new_badge: 'NEW',
   news_loading: 'Loading...',

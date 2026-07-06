@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { categories } from '../../data/home';
 import { Newspaper, Calendar, Utensils, Lightbulb, IdCard } from '../icons';
@@ -37,19 +38,16 @@ export default function CategoryStrip() {
       >
         {categories.map((c, i) => {
           const Icon = ICONS[c.icon];
-          return (
-            <a
-              key={c.titleKey}
-              href="#"
-              className="cat-item card-hover"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 10,
-                padding: '22px 20px',
-                borderRight: i < categories.length - 1 ? '1px solid #EEF1F5' : 'none',
-              }}
-            >
+          const isExternal = c.href?.startsWith('http');
+          const style: React.CSSProperties = {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 10,
+            padding: '22px 20px',
+            borderRight: i < categories.length - 1 ? '1px solid #EEF1F5' : 'none',
+          };
+          const content = (
+            <>
               <span
                 style={{
                   width: 42,
@@ -77,7 +75,27 @@ export default function CategoryStrip() {
                   {t[c.descKey as keyof typeof t]}
                 </div>
               </div>
-            </a>
+            </>
+          );
+
+          if (isExternal) {
+            return (
+              <a
+                key={c.titleKey}
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cat-item card-hover"
+                style={style}
+              >
+                {content}
+              </a>
+            );
+          }
+          return (
+            <Link key={c.titleKey} to={c.href ?? '#'} className="cat-item card-hover" style={style}>
+              {content}
+            </Link>
           );
         })}
       </div>

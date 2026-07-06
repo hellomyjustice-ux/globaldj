@@ -13,14 +13,23 @@ export interface CategoryItem {
   color: string;
   bg: string;
   icon: 'news' | 'calendar' | 'utensils' | 'lightbulb' | 'idcard';
+  href?: string; // 외부 링크 (없으면 '#')
 }
 
 export const categories: CategoryItem[] = [
-  { titleKey: 'cat1_t', subKey: 'cat1_s', descKey: 'cat1_d', color: '#1E5FD8', bg: 'rgba(30,95,216,.10)', icon: 'news' },
-  { titleKey: 'cat2_t', subKey: 'cat2_s', descKey: 'cat2_d', color: '#159A60', bg: 'rgba(21,154,96,.12)', icon: 'calendar' },
-  { titleKey: 'cat3_t', subKey: 'cat3_s', descKey: 'cat3_d', color: '#E8833A', bg: 'rgba(232,131,58,.14)', icon: 'utensils' },
-  { titleKey: 'cat4_t', subKey: 'cat4_s', descKey: 'cat4_d', color: '#D8931E', bg: 'rgba(224,168,46,.16)', icon: 'lightbulb' },
-  { titleKey: 'cat5_t', subKey: 'cat5_s', descKey: 'cat5_d', color: '#0F2B5B', bg: 'rgba(15,43,91,.10)', icon: 'idcard' },
+  {
+    titleKey: 'cat1_t',
+    subKey: 'cat1_s',
+    descKey: 'cat1_d',
+    color: '#1E5FD8',
+    bg: 'rgba(30,95,216,.10)',
+    icon: 'news',
+    href: 'https://www.daejeon.go.kr/drh/board/boardNormalList.do?boardId=normal_0189&menuSeq=1632',
+  },
+  { titleKey: 'cat2_t', subKey: 'cat2_s', descKey: 'cat2_d', color: '#159A60', bg: 'rgba(21,154,96,.12)', icon: 'calendar', href: '/places' },
+  { titleKey: 'cat3_t', subKey: 'cat3_s', descKey: 'cat3_d', color: '#E8833A', bg: 'rgba(232,131,58,.14)', icon: 'utensils', href: '/places?tab=food' },
+  { titleKey: 'cat4_t', subKey: 'cat4_s', descKey: 'cat4_d', color: '#D8931E', bg: 'rgba(224,168,46,.16)', icon: 'lightbulb', href: '/living' },
+  { titleKey: 'cat5_t', subKey: 'cat5_s', descKey: 'cat5_d', color: '#0F2B5B', bg: 'rgba(15,43,91,.10)', icon: 'idcard', href: '/visa' },
 ];
 
 export interface NewsItem {

@@ -120,6 +120,13 @@ export default function Hero({ onConsult }: Props) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 20 }}>
           <button
             className="btn"
+            onClick={() =>
+              window.open(
+                'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('대전광역시'),
+                '_blank',
+                'noopener,noreferrer'
+              )
+            }
             style={{
               display: 'flex',
               alignItems: 'center',

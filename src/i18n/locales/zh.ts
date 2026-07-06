@@ -280,6 +280,7 @@ export const zh: Dict = {
   wk4_tag: '夜景 · 温泉',
 
   news_source_label: '来源：大田市政府新闻稿',
+  news_live_label: '实时同步',
   news_view_all: '查看全部新闻稿',
   news_new_badge: 'NEW',
   news_loading: '加载中...',

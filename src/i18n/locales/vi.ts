@@ -280,6 +280,7 @@ export const vi: Dict = {
   wk4_tag: 'Cảnh đêm · Suối nóng',
 
   news_source_label: 'Nguồn: Thông cáo báo chí thành phố Daejeon',
+  news_live_label: 'Đồng bộ trực tiếp',
   news_view_all: 'Xem tất cả thông cáo báo chí',
   news_new_badge: 'MỚI',
   news_loading: 'Đang tải...',

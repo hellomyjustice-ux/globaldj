@@ -132,7 +132,7 @@ export default function VisaPage() {
             style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 16 }}
           >
             <a
-              href="https://www.hikorea.go.kr/cvlapply/CvlApplyMngntMain.pt"
+              href="https://www.hikorea.go.kr/Main.pt"
               target="_blank"
               rel="noopener noreferrer"
               style={{
